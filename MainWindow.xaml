@@ -1,0 +1,42 @@
+﻿<Window x:Class="BudgetApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BudgetApp" Height="600" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Dodawanie transakcji -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="NameTextBox" Width="150" ToolTip="Nazwa"/>
+            <TextBox x:Name="AmountTextBox" Width="100" Margin="5,0" ToolTip="Kwota"/>
+            <ComboBox x:Name="CategoryComboBox" Width="120" Margin="5,0">
+                <ComboBoxItem>Jedzenie</ComboBoxItem>
+                <ComboBoxItem>Transport</ComboBoxItem>
+                <ComboBoxItem>Hobby</ComboBoxItem>
+            </ComboBox>
+            <DatePicker x:Name="DatePicker" Width="150" Margin="5,0"/>
+            <Button Content="Dodaj" Width="80" Click="AddTransaction_Click"/>
+        </StackPanel>
+
+        <!-- Lista transakcji -->
+        <DataGrid x:Name="TransactionDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Data" Binding="{Binding Date, StringFormat=d}"/>
+                <DataGridTextColumn Header="Nazwa" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Kwota" Binding="{Binding Amount}"/>
+                <DataGridTextColumn Header="Kategoria" Binding="{Binding Category}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Podsumowanie -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock x:Name="IncomeText" Width="150"/>
+            <TextBlock x:Name="ExpenseText" Width="150"/>
+            <TextBlock x:Name="BalanceText" Width="150"/>
+        </StackPanel>
+    </Grid>
+</Window>
